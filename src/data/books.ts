@@ -17,6 +17,7 @@ export type Book = {
   description: string;
   toc: string[]; // 목차
   chapters?: Chapter[]; // 본문 (있으면 상세 페이지에 표시)
+  pdfUrl?: string; // 무료 다운로드 파일 (public/ 아래 경로)
 };
 
 export type Chapter = {
@@ -106,8 +107,9 @@ export const books: Book[] = [
   },
   {
     id: "9", title: "쉽게 따라하는 클로드코드", author: "이상희", category: "IT/프로그래밍",
-    price: 1000, cover: ["#9a3412", "#f59e0b"], badge: "NEW",
-    publisher: "이상희", publishedAt: "2026-12-02", format: "PDF",
+    price: 0, cover: ["#9a3412", "#f59e0b"], badge: "NEW",
+    publisher: "이상희", publishedAt: "2026-12-02", pages: 12, format: "PDF",
+    pdfUrl: "/books/claude-code-easy.pdf",
     description:
       "실제로 해 본 작업으로 배우는 Claude Code 입문서. 2026년 10월부터 12월까지 Claude 데스크톱 앱(Code 탭)으로 스네이크 게임, 회사 홈페이지, 무한 계단 웹 게임 '폴리의 테크 모험', 회사소개서 슬라이드를 만든 기록을 그대로 따라 할 수 있게 엮었습니다. 폴더 만들기부터 대화로 지시하기, 파일 수정, 개발 서버 확인, git 커밋과 push, Vercel 배포, 문서·슬라이드 만들기, 여러 세션 나눠 쓰기, CLAUDE.md까지 경로와 버튼 이름을 하나하나 적어 초등학생도 따라 할 수 있습니다.",
     toc: [
@@ -271,4 +273,4 @@ export function getRelatedBooks(book: Book, limit = 4): Book[] {
     .slice(0, limit);
 }
 
-export const formatPrice = (n: number) => `${n.toLocaleString("ko-KR")}원`;
+export const formatPrice = (n: number) => (n === 0 ? "무료" : `${n.toLocaleString("ko-KR")}원`);

@@ -89,30 +89,47 @@ export default async function BookDetailPage({ params }: PageProps<"/books/[id]"
                 <span className="text-3xl font-extrabold">{formatPrice(finalPrice)}</span>
               </p>
               <p className="mt-2 text-sm text-gray-500">
-                전자책 · {book.format} · 구매 후 바로 다운로드
+                전자책 · {book.format} · {book.pdfUrl ? "무료로 바로 다운로드" : "구매 후 바로 다운로드"}
               </p>
 
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                <button
-                  type="button"
-                  disabled
-                  title="장바구니 기능은 준비 중입니다"
-                  className="flex-1 rounded-lg border border-indigo-600 px-6 py-3 font-semibold text-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  장바구니 담기
-                </button>
-                <button
-                  type="button"
-                  disabled
-                  title="결제 기능은 준비 중입니다"
-                  className="flex-1 rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  바로 구매
-                </button>
-              </div>
-              <p className="mt-3 text-xs text-gray-400">
-                ※ 장바구니와 결제 기능은 준비 중입니다.
-              </p>
+              {book.pdfUrl ? (
+                <>
+                  <a
+                    href={book.pdfUrl}
+                    download
+                    className="mt-5 block rounded-lg bg-indigo-600 px-6 py-3 text-center font-semibold text-white hover:bg-indigo-700"
+                  >
+                    무료 PDF 다운로드
+                  </a>
+                  <p className="mt-3 text-xs text-gray-400">
+                    ※ 로그인 없이 바로 받을 수 있습니다.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                    <button
+                      type="button"
+                      disabled
+                      title="장바구니 기능은 준비 중입니다"
+                      className="flex-1 rounded-lg border border-indigo-600 px-6 py-3 font-semibold text-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      장바구니 담기
+                    </button>
+                    <button
+                      type="button"
+                      disabled
+                      title="결제 기능은 준비 중입니다"
+                      className="flex-1 rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      바로 구매
+                    </button>
+                  </div>
+                  <p className="mt-3 text-xs text-gray-400">
+                    ※ 장바구니와 결제 기능은 준비 중입니다.
+                  </p>
+                </>
+              )}
             </div>
           </div>
         </section>
