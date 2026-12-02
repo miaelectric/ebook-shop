@@ -132,6 +132,42 @@ export default async function BookDetailPage({ params }: PageProps<"/books/[id]"
                 ))}
               </ol>
             </div>
+          {book.chapters && (
+            <div>
+              <h2 className="mb-3 border-b border-gray-200 pb-2 text-xl font-bold">본문</h2>
+              <div className="flex flex-col gap-6">
+                {book.chapters.map((ch) => (
+                  <article key={ch.title} className="rounded-xl border border-gray-200 p-5">
+                    <h3 className="text-lg font-bold text-orange-700">{ch.title}</h3>
+                    <p className="mt-1 text-sm text-gray-500">{ch.goal}</p>
+                    <ol className="mt-4 list-decimal space-y-2 pl-5 text-gray-700">
+                      {ch.steps.map((s) => (
+                        <li key={s} className="break-words">{s}</li>
+                      ))}
+                    </ol>
+                    {ch.prompt && (
+                      <p className="mt-4 rounded-lg bg-orange-50 px-4 py-3 text-gray-800">
+                        <span className="mr-2 font-semibold text-orange-700">입력 예시</span>
+                        {ch.prompt}
+                      </p>
+                    )}
+                    {ch.example && (
+                      <p className="mt-3 rounded-lg bg-sky-50 px-4 py-3 text-sm text-gray-700">
+                        <span className="mr-2 font-semibold text-sky-700">실제 사례</span>
+                        {ch.example}
+                      </p>
+                    )}
+                    {ch.tip && (
+                      <p className="mt-3 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-gray-700">
+                        <span className="mr-2 font-semibold text-emerald-700">팁</span>
+                        {ch.tip}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
           </div>
 
           <aside>
