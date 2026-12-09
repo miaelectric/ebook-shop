@@ -10,6 +10,11 @@ const STYLE: Record<LoginProvider, { label: string; className: string; icon: str
     className: "bg-[#FEE500] text-[#191919] hover:brightness-95",
     icon: "💬",
   },
+  naver: {
+    label: "네이버로 시작하기",
+    className: "bg-[#03C75A] text-white hover:brightness-95",
+    icon: "N",
+  },
   google: {
     label: "구글로 시작하기",
     className: "border border-gray-300 bg-white text-gray-800 hover:bg-gray-50",
