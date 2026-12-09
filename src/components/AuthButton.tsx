@@ -1,6 +1,7 @@
 "use client";
 
-import { signIn, signOut, useSession } from "next-auth/react";
+import Link from "next/link";
+import { signOut, useSession } from "next-auth/react";
 
 export function AuthButton() {
   const { data: session, status } = useSession();
@@ -11,9 +12,9 @@ export function AuthButton() {
 
   if (!session) {
     return (
-      <button type="button" onClick={() => signIn("google")} className="hover:text-indigo-600">
+      <Link href="/login" className="hover:text-indigo-600">
         로그인
-      </button>
+      </Link>
     );
   }
 
