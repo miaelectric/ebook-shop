@@ -13,11 +13,13 @@ export type Book = {
   publisher: string;
   publishedAt: string; // YYYY-MM-DD
   pages?: number;
-  format: "EPUB" | "PDF";
+  format: "EPUB" | "PDF" | "웹 뷰어";
   description: string;
   toc: string[]; // 목차
   chapters?: Chapter[]; // 본문 (있으면 상세 페이지에 표시)
   pdfUrl?: string; // 무료 다운로드 파일 (public/ 아래 경로)
+  readable?: boolean; // true면 사이트에서 바로 읽기 (본문: src/data/texts/<id>.json)
+  source?: { name: string; url: string; license: string }; // 저작권 만료 작품의 원문 출처
 };
 
 export type Chapter = {
@@ -259,6 +261,52 @@ export const books: Book[] = [
         ],
       },
     ],
+  },
+  // ── 저작권 만료(퍼블릭 도메인) 한국 단편소설. 원문은 위키문헌, 사이트에서 바로 읽기 ──
+  {
+    id: "10", title: "운수 좋은 날", author: "현진건", category: "소설",
+    price: 0, cover: ["#334155", "#94a3b8"],
+    publisher: "《개벽》", publishedAt: "1924-06-01", format: "웹 뷰어", readable: true,
+    source: { name: "위키문헌", url: "https://ko.wikisource.org/wiki/%EC%9A%B4%EC%88%98_%EC%A2%8B%EC%9D%80_%EB%82%A0", license: "퍼블릭 도메인 (저작권 만료)" },
+    description:
+      "비가 추적추적 내리는 겨울날, 인력거꾼 김 첨지에게 모처럼 운수 좋은 날이 찾아온다. 손님이 끊이지 않고 돈이 들어올수록 앓아누운 아내 생각에 불안은 커져만 가는데… 1924년 《개벽》에 발표된 한국 사실주의 단편의 대표작.",
+    toc: ["운수 좋은 날 (전문)"],
+  },
+  {
+    id: "11", title: "동백꽃", author: "김유정", category: "소설",
+    price: 0, cover: ["#9f1239", "#fda4af"],
+    publisher: "《조광》", publishedAt: "1936-05-01", format: "웹 뷰어", readable: true,
+    source: { name: "위키문헌", url: "https://ko.wikisource.org/wiki/%EB%8F%99%EB%B0%B1%EA%BD%83", license: "퍼블릭 도메인 (저작권 만료)" },
+    description:
+      "자꾸만 우리 수탉을 괴롭히는 점순이네 수탉. 눈치 없는 '나'와 마음을 들키고 싶은 점순이 사이의 닭싸움은 노란 동백꽃(생강나무꽃) 속에서 뜻밖의 결말을 맞는다. 산골 소년 소녀의 풋풋한 사랑을 해학적으로 그린 1936년 작품.",
+    toc: ["동백꽃 (전문)"],
+  },
+  {
+    id: "12", title: "봄·봄", author: "김유정", category: "소설",
+    price: 0, cover: ["#3f6212", "#bef264"],
+    publisher: "《조광》", publishedAt: "1935-12-01", format: "웹 뷰어", readable: true,
+    source: { name: "위키문헌", url: "https://ko.wikisource.org/wiki/%EB%B4%84%EB%B4%84", license: "퍼블릭 도메인 (저작권 만료)" },
+    description:
+      "점순이의 키가 자라면 성례를 시켜 주겠다는 장인의 말만 믿고 삼 년 넘게 머슴처럼 일해 온 '나'. 도무지 자라지 않는 점순이의 키를 두고 벌어지는 장인과 사위의 실랑이를 익살스럽게 그린 김유정의 대표작.",
+    toc: ["봄·봄 (전문)"],
+  },
+  {
+    id: "13", title: "메밀꽃 필 무렵", author: "이효석", category: "소설",
+    price: 0, cover: ["#1e293b", "#e2e8f0"],
+    publisher: "《조광》", publishedAt: "1936-10-01", format: "웹 뷰어", readable: true,
+    source: { name: "위키문헌", url: "https://ko.wikisource.org/wiki/%EB%A9%94%EB%B0%80%EA%BD%83_%ED%95%84_%EB%AC%B4%EB%A0%B5", license: "퍼블릭 도메인 (저작권 만료)" },
+    description:
+      "봉평 장을 파한 장돌뱅이 허 생원은 달밤에 메밀꽃이 소금을 뿌린 듯 흐뭇한 길을 걸으며 젊은 날의 단 한 번의 인연을 이야기한다. 서정적인 문장으로 한국 단편소설의 백미로 꼽히는 이효석의 1936년 작품.",
+    toc: ["메밀꽃 필 무렵 (전문)"],
+  },
+  {
+    id: "14", title: "날개", author: "이상", category: "소설",
+    price: 0, cover: ["#0f172a", "#a5b4fc"],
+    publisher: "《조광》", publishedAt: "1936-09-01", format: "웹 뷰어", readable: true,
+    source: { name: "위키문헌", url: "https://ko.wikisource.org/wiki/%EB%82%A0%EA%B0%9C", license: "퍼블릭 도메인 (저작권 만료)" },
+    description:
+      "‘박제가 되어 버린 천재’를 아시오? 해가 들지 않는 방에서 아내에게 기대어 살아가는 '나'의 무기력한 하루와 자의식을 그린 이상의 대표작. 1936년 《조광》에 발표된 한국 모더니즘 소설의 상징 같은 작품.",
+    toc: ["날개 (전문)"],
   },
 ];
 

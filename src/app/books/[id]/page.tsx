@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BookCard } from "@/components/BookCard";
 import { BookCover } from "@/components/BookCover";
 import { Header } from "@/components/Header";
+import { ReadButton } from "@/components/ReadButton";
 import { books, formatPrice, getBook, getRelatedBooks } from "@/data/books";
 
 // 목업 데이터의 모든 책을 빌드 시점에 정적 페이지로 생성
@@ -37,7 +38,10 @@ export default async function BookDetailPage({ params }: PageProps<"/books/[id]"
   const info = [
     ["저자", book.author],
     ["출판사", book.publisher],
-    ["출간일", book.publishedAt.replaceAll("-", ".")],
+    // 저작권 만료 작품은 발표 연월만 알려져 있다
+    book.source
+      ? ["발표", `${book.publishedAt.slice(0, 4)}년 ${Number(book.publishedAt.slice(5, 7))}월`]
+      : ["출간일", book.publishedAt.replaceAll("-", ".")],
     ["쪽수", book.pages ? `${book.pages}쪽` : null],
     ["파일 형식", book.format],
     ["카테고리", book.category],
@@ -89,10 +93,18 @@ export default async function BookDetailPage({ params }: PageProps<"/books/[id]"
                 <span className="text-3xl font-extrabold">{formatPrice(finalPrice)}</span>
               </p>
               <p className="mt-2 text-sm text-gray-500">
-                전자책 · {book.format} · {book.pdfUrl ? "무료로 바로 다운로드" : "구매 후 바로 다운로드"}
+                전자책 · {book.format} ·{" "}
+                {book.readable ? "사이트에서 바로 읽기" : book.pdfUrl ? "무료로 바로 다운로드" : "구매 후 바로 다운로드"}
               </p>
 
-              {book.pdfUrl ? (
+              {book.readable ? (
+                <>
+                  <ReadButton bookId={book.id} />
+                  <p className="mt-3 text-xs text-gray-400">
+                    ※ 로그인하면 읽던 위치가 저장돼 다른 기기에서도 이어 읽을 수 있어요.
+                  </p>
+                </>
+              ) : book.pdfUrl ? (
                 <>
                   <a
                     href={book.pdfUrl}
@@ -140,6 +152,14 @@ export default async function BookDetailPage({ params }: PageProps<"/books/[id]"
             <div>
               <h2 className="mb-3 border-b border-gray-200 pb-2 text-xl font-bold">책 소개</h2>
               <p className="leading-relaxed text-gray-700">{book.description}</p>
+              {book.source && (
+                <p className="mt-3 text-sm text-gray-500">
+                  {book.source.license} 작품입니다. 원문:{" "}
+                  <a href={book.source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">
+                    {book.source.name}
+                  </a>
+                </p>
+              )}
             </div>
             <div>
               <h2 className="mb-3 border-b border-gray-200 pb-2 text-xl font-bold">목차</h2>

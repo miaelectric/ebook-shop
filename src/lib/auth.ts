@@ -68,4 +68,17 @@ export const authOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
   // 로그인 버튼과 오류 안내는 /login 화면에서 보여 준다
   pages: { signIn: "/login", error: "/login" },
+  callbacks: {
+    // 처음 로그인할 때 어느 서비스로 들어왔는지 토큰에 적어 둔다 (읽던 위치를 회원별로 저장하는 데 씀)
+    jwt({ token, account }) {
+      if (account) token.provider = account.provider;
+      return token;
+    },
+  },
 };
+
+/** 로그인한 회원을 구분하는 값 "<제공자>:<회원 번호>". 서비스가 달라도 번호가 겹치지 않게 제공자를 붙인다. */
+export function userIdFromToken(token: { sub?: string; provider?: unknown } | null): string | null {
+  if (!token?.sub) return null;
+  return `${typeof token.provider === "string" ? token.provider : "user"}:${token.sub}`;
+}
