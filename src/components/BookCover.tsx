@@ -13,7 +13,12 @@ export function BookCover({
     <div
       className={`relative aspect-[3/4] overflow-hidden rounded-lg shadow-md ${className}`}
       style={{
-        background: `linear-gradient(135deg, ${book.cover[0]}, ${book.cover[1]})`,
+        background: [
+          book.coverImage && `center / cover no-repeat url(${book.coverImage})`,
+          `linear-gradient(135deg, ${book.cover[0]}, ${book.cover[1]})`,
+        ]
+          .filter(Boolean)
+          .join(", "),
       }}
     >
       {book.badge && (
