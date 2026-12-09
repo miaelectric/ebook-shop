@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AuthButton } from "./AuthButton";
 
 export function Header() {
   return (
@@ -18,7 +19,7 @@ export function Header() {
         </form>
 
         <nav className="ml-auto flex items-center gap-4 text-sm font-medium text-gray-700">
-          <Link href="/" className="hover:text-indigo-600">로그인</Link>
+          <AuthButton />
           <Link href="/" className="hover:text-indigo-600">장바구니</Link>
         </nav>
       </div>
